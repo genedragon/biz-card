@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello, Gene</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="business-card">
+        <img src="headshot.jpg" alt="Professional headshot of Gene" class="headshot" id="headshot">
+        <h1 id="name">Gene Alpert</h1>
+        <h2 id="role">Analytics & AI Specialist @ AWS</h2>
+        <div class="linkedin-container">
+            <a href="https://www.linkedin.com/in/genealpert/" target="_blank" rel="noopener noreferrer" class="linkedin-link">LinkedIn Profile</a>
+        </div>
+        <br>
+        <button id="leave-note-btn">Leave me a note</button>
+    </div>
+
+    <div id="message-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Leave a Message</h3>
+            <textarea id="message-input" placeholder="Enter your message (1-1000 characters)" maxlength="1000"></textarea>
+            <div id="char-counter">0 / 1000</div>
+            <button id="submit-btn">Submit</button>
+            <button id="cancel-btn">Cancel</button>
+            <div id="feedback-message"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
