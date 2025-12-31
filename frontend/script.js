@@ -20,7 +20,59 @@ document.addEventListener('DOMContentLoaded', () => {
     cancelBtn.addEventListener('click', hideMessageForm);
     messageInput.addEventListener('input', updateCharCounter);
     submitBtn.addEventListener('click', handleSubmit);
+    
+    // Navigation smooth scrolling
+    initializeNavigation();
+    
+    // Image modal functionality
+    initializeImageModal();
 });
+
+// Navigation functionality
+function initializeNavigation() {
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
+            
+            if (targetSection) {
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+    
+    // Update active nav link on scroll
+    window.addEventListener('scroll', updateActiveNavLink);
+}
+
+function updateActiveNavLink() {
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    let currentSection = '';
+    
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        
+        if (window.pageYOffset >= sectionTop - 100) {
+            currentSection = section.getAttribute('id');
+        }
+    });
+    
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+            link.classList.add('active');
+        }
+    });
+}
 
 function showMessageForm() {
     messageModal.style.display = 'block';
@@ -93,4 +145,40 @@ async function submitMessage(messageText) {
 function showFeedback(message, type) {
     feedbackMessage.textContent = message;
     feedbackMessage.className = type;
+}
+
+// Image Modal Functions
+function initializeImageModal() {
+    const projectImages = document.querySelectorAll('.project-image');
+    const imageModal = document.getElementById('image-modal');
+    const modalImage = document.getElementById('modal-image');
+    const closeImage = document.querySelector('.close-image');
+    
+    // Add click listeners to all project images
+    projectImages.forEach(image => {
+        image.addEventListener('click', () => {
+            modalImage.src = image.src;
+            modalImage.alt = image.alt;
+            imageModal.style.display = 'flex';
+        });
+    });
+    
+    // Close modal when clicking the X
+    closeImage.addEventListener('click', () => {
+        imageModal.style.display = 'none';
+    });
+    
+    // Close modal when clicking outside the image
+    imageModal.addEventListener('click', (e) => {
+        if (e.target === imageModal) {
+            imageModal.style.display = 'none';
+        }
+    });
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && imageModal.style.display === 'flex') {
+            imageModal.style.display = 'none';
+        }
+    });
 }

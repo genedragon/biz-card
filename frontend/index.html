@@ -3,19 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello, Gene</title>
+    <title>Gene Alpert</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="business-card">
-        <img src="headshot.jpg" alt="Professional headshot of Gene" class="headshot" id="headshot">
-        <h1 id="name">Gene Alpert</h1>
-        <h2 id="role">Analytics & AI Specialist @ AWS</h2>
-        <div class="linkedin-container">
-            <a href="https://www.linkedin.com/in/genealpert/" target="_blank" rel="noopener noreferrer" class="linkedin-link">LinkedIn Profile</a>
+    <!-- Navigation -->
+    <nav class="nav-menu">
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#publications" class="nav-link">Publications</a>
+        <a href="#biking" class="nav-link">Biking</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        
+    </nav>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="business-card">
+            <img src="images/headshot.jpg" alt="Professional headshot of Gene" class="headshot project-image" id="headshot">
+            <h1 id="name">Gene Alpert</h1>
+            <h2 id="role">Analytics & AI Specialist @ AWS</h2>
+            <div class="linkedin-container">
+                <a href="https://www.linkedin.com/in/genealpert/" target="_blank" rel="noopener noreferrer" class="linkedin-link">LinkedIn Profile</a>
+            </div>
+            <br>
+            <button id="leave-note-btn">Leave me a note</button>
         </div>
-        <br>
-        <button id="leave-note-btn">Leave me a note</button>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="section publications">
+        <div class="content-container">
+            <h2 class="section-title">Publications</h2>
+            <div class="content-text">
+                <div class="content-grid">
+                    <div class="card">
+                        <h3>Workshop: Build next-gen search with Amazon OpenSearch Service</h3>
+                        <p>Modern information retrieval has moved beyond simple keywords. In this hands-on workshop, you will learn to build advanced search workflows using Amazon OpenSearch Service and its ML Commons plugin to significantly improve search relevance and user experience.</p>
+                        <p>I demonstrate how to implemented a range of retrieval strategies, from lexical and neural search to reranking and LLM-powered query rewriting. You will leveraging Amazon Bedrock and SageMaker to build a conversational, agentic search experience capable of providing context-aware, factual responses.</p>
+                        <div class="project-images">
+                            <img src="images\agentic-assistant-architecture.png" alt="Screen clip of my YouTube video covering OpenSearch cost optimization strategies." class="project-image">
+                        </div>
+                        <p><strong>Core Concepts:</strong></p>
+                        <ul>
+                            <li><b>Semantic & vector search</b> (dense retrieval): Search based on meaning and context using high-dimensional embeddings.</li>
+                            <li><b>Hybrid search</b>: Combine traditional BM25 keyword matching with vector search to maximize precision and recall.</li>
+                            <li><b>sparse search</b>: Utilized transformer models to expand keyword queries with contextual terms.</li>
+                            <li><b>Retrieval-Augmented Generation (RAG)</b>: Connect search results to LLMs for a generative AI chatbot experience.</li>
+                            <li><b>Multimodal search</b>: Search across different data types (text, images, etc) with a single query.</li>
+                        </ul>
+                        <p><strong>AWS Services:</strong></p>
+                        <ul>
+                            <li><b>Amazon OpenSearch Service</b>: Core platform for hosting the engine and ML features.</li>
+                            <li><b>Amazon Bedrock & SageMaker</b>: Used for deploying foundation models (LLMs) and custom embedding models (like Claude and Titan).</li>
+                            <li><b>AWS Lambda & Amazon S3</b>: Orchestrate backend logic and manage large-scale datasets.</li>
+                        </ul>
+                        <a href="https://catalog.workshops.aws/opensearch-ml-search/en-US" target="_blank" class="button">View Workshop</a>
+                    </div>
+                    <div class="card">
+                        <h3>Workshop: Low-cost logging and observability with OpenSearch</h3>
+                        <p>I designed and developed this technical workshop to help organizations build enterprise-scale logging and observability solutions while strictly managing cloud expenditures. The curriculum focuses on architectural strategies to minimize data footprints and optimize query performance. By implementing advanced features like direct querying of data lakes and automated storage tiering, I demonstrated how to maintain high-visibility monitoring without the traditional high costs associated with massive log ingestion.</p>
+                        <div class="project-images">
+                            <img src="images\opensearch-dashboards-visual.png" alt="Screen clip of my YouTube video covering OpenSearch cost optimization strategies." class="project-image">
+                        </div>
+                        <p><strong>Core Concepts:</strong></p>
+                        <ul>
+                            <li><b>Data Footprint Reduction</b>: Implementing index rollups, data compression, and selective ingestion through sampling and filtering to minimize storage requirements.</li>
+                            <li><b>Zero-ETL Observability</b>: Leveraging direct query capabilities to analyze logs in Amazon S3 and Amazon Security Lake without needing to ingest data into an OpenSearch index.</li>
+                            <li><b>Automated Storage Tiering</b>: Configuring Index State Management (ISM) and Data Streams to automate the lifecycle of data between hot and cold storage.</li>
+                            <li><b>Query Acceleration</b>: Optimizing search performance for external data sources using OpenSearch acceleration techniques.</li>
+                            <li><b>Infrastructure Optimization</b>: Utilizing OpenSearch optimized instances and reduced replication strategies for cost-sensitive environments.</li>
+                        </ul>
+                        <p><strong>AWS Services:</strong></p>
+                        <ul>
+                            <li>Log analytics: <b>Amazon OpenSearch Service</b></li>
+                            <li>Storage: <b>Amazon Simple Storage Service (S3)</b></li>
+                            <li>Monitoring: <b>Amazon CloudWatch Logs</b></li>
+                            <li>Integration: <b>Amazon Simple Queue Service (SQS)</b></li>
+                        </ul>
+
+                        <a href="https://catalog.us-east-1.prod.workshops.aws/workshops/6613fb04-45ea-484f-9384-da895edf2521/en-US" target="_blank"
+                            class="button">View Workshop</a>
+                    </div>
+    
+                    <div class="card">
+                        <h3>AWS Big Data Blog: OpenSearch: Fine tuning shard size and skew<h3>
+                        <p> Understand shard strategy and skew in  OpenSearch, and learn how to implement proper shard strategies to optimize performance, ensure fault tolerance, and maintain balanced data distribution in your OpenSearch deployment.
+                        </p>
+                        <a href="https://aws.amazon.com/blogs/big-data/amazon-cloudwatch-metrics-for-amazon-opensearch-service-storage-and-shard-skew-health/"
+                            target="_blank" class="button">Read Blog</a>
+                    </div>
+    
+                    <div class="card">
+                        <h3>YouTube video: Cost Optimization for OpenSearch</h3>
+                        <div class="project-images">
+                            <img src="images\youtube-cost-opt.png" alt="Screen clip of my YouTube video covering OpenSearch cost optimization strategies." class="project-image">
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=tZOb_M6yKw8" target="_blank" class="button">Watch Video</a>
+                    </div>
+    
+                    <div class="card">
+                        <h3>YouTube video: Improve Search Relevance with OpenSearch</h3>
+                        <div class="project-images">
+                            <img src="images\youtube-search-relevance.png" alt="Screen clip of my YouTube video covering search relevance." class="project-image">
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=Z7wqlH9RR9Q" target="_blank" class="button">Watch Video</a>
+                    </div>
+    
+                    <div class="card">
+                        <h3>AWS Big Data Blog</h3>
+                        <p>Automating Index State Management</p>
+                        <a href="https://aws.amazon.com/blogs/big-data/automating-index-state-management-for-amazon-opensearch-service/"
+                            target="_blank" class="button">Read Blog</a>
+                    </div>
+    
+                    <div class="card">
+                        <h3>AWS Big Data Blog</h3>
+                        <p>Set alerts in OpenSearch</p>
+                        <a href="https://aws.amazon.com/blogs/big-data/set-alerts-in-amazon-opensearch-service/"
+                            target="_blank" class="button">Read Blog</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Biking Section -->
+    <section id="biking" class="section">
+        <div class="content-container">
+            <h2 class="section-title">Biking</h2>
+            <div class="content-grid">
+                <div class="content-text">
+                    <p>When I'm not analyzing data or building AI solutions, you'll find me on the trails exploring the great outdoors on two wheels.</p>
+                    <p>Mountain biking combines my love for adventure, fitness, and the natural world. There's something incredibly rewarding about conquering challenging terrain while taking in breathtaking views.</p>
+                    
+                    
+                </div>
+                <div class="project-images">
+                    <img src="images/bike-colorado-rockies.jpg" alt="Mountain biking in Colorado Rockies" class="project-image">
+                    <img src="images/bike-italy-alps.jpg" alt="Biking in Italy Alps" class="project-image">
+                    <img src="images/bike-italy-alps2.jpg" alt="Another view from Italy Alps biking" class="project-image">
+                    <img src="images/bike-montana.jpg" alt="Mountain biking in Montana" class="project-image">
+                    <img src="images/bike-utah-moab.jpg" alt="Biking in Utah Moab" class="project-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="content-container">
+            <h2 class="section-title">Projects</h2>
+            <div class="content-text">
+                <p>I enjoy sharing insights about analytics, AI, and technology through various projects and thought
+                    leadership pieces.</p>
+    
+                <div class="publication-categories">
+                    <div class="category ev-charger">
+                        <h3>EV Charger Bucket</h3>
+                        <p>Simple solution to my charging problem while waiting for red tape to clear for a proper charger install. Thoroughly tested in adverse weather conditions.</p>
+                        <div class="project-images">
+                            <img src="images/rain-tech-bucket.jpg" alt="EV Charger Bucket in Rain" class="project-image">
+                            <img src="images/snow-tech-bucket.jpg" alt="EV Charger Bucket in Snow" class="project-image">
+                        </div>
+                    </div>
+    
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="modal image-modal" style="display: none;">
+        <div class="image-modal-content">
+            <span class="close-image">&times;</span>
+            <img id="modal-image" src="" alt="" class="modal-image">
+        </div>
     </div>
 
     <div id="message-modal" class="modal" style="display: none;">
